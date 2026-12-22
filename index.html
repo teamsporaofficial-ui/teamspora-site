@@ -1,11 +1,139 @@
-<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>TEAMSPORA | TEAMSPORA</title><meta name="description" content="TEAMSPORA"><style>body{font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif;margin:0;background:#f6f7f6;color:#1b1f1d;line-height:1.6}
-header{background:#0a5c36;color:#fff;padding:18px 20px}header a{color:#fff;text-decoration:none;font-weight:700;font-size:20px;letter-spacing:1px}
-main{max-width:760px;margin:0 auto;padding:20px}h1{color:#0a5c36;font-size:26px}h2{color:#0a5c36;font-size:18px;margin-top:26px}
-nav a{color:#0a5c36;margin-right:14px}footer{max-width:760px;margin:30px auto;padding:0 20px 30px;font-size:13px;color:#555}
-.card{background:#fff;border:1px solid #dde3df;border-radius:12px;padding:16px;margin:14px 0}</style></head>
-<body><header><a href="/">TEAMSPORA</a></header><main>
-<nav><a href="/">Home</a><a href="/privacy.html">Privacy Policy</a><a href="/terms.html">Terms</a><a href="/delete-account.html">Delete account</a></nav>
-<h1>TEAMSPORA</h1><p>A sports app for teams and individual athletes: team management, workouts with GPS, goals, records, a sports library and more.</p>
-<div class="card"><a href="/privacy.html">Privacy Policy</a><br><a href="/terms.html">Terms and Conditions</a><br><a href="/delete-account.html">Delete your account</a></div>
-<p>Contact: <a href="mailto:teamspora.official@gmail.com">teamspora.official@gmail.com</a></p></main><footer>&copy; TEAMSPORA. Contact: <a href="mailto:teamspora.official@gmail.com">teamspora.official@gmail.com</a></footer></body></html>
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>TEAMSPORA: run your team from your phone</title>
+<meta name="description" content="TEAMSPORA keeps a sports team's training, competitions, shared money and messages in one Android app. Athletes can also use it alone to record workouts.">
+<meta name="theme-color" content="#222642">
+<link rel="icon" href="/img/icon.svg" type="image/svg+xml">
+<link rel="preload" href="/fonts/barlow-condensed-latin-700-normal.woff2" as="font" type="font/woff2" crossorigin>
+<style>
+@font-face{font-family:Barlow;font-weight:400;font-display:swap;src:url(/fonts/barlow-latin-400-normal.woff2) format("woff2")}
+@font-face{font-family:Barlow;font-weight:600;font-display:swap;src:url(/fonts/barlow-latin-600-normal.woff2) format("woff2")}
+@font-face{font-family:"Barlow Condensed";font-weight:600;font-display:swap;src:url(/fonts/barlow-condensed-latin-600-normal.woff2) format("woff2")}
+@font-face{font-family:"Barlow Condensed";font-weight:700;font-display:swap;src:url(/fonts/barlow-condensed-latin-700-normal.woff2) format("woff2")}
+:root{--night:#222642;--track:#7E3A30;--green:#0B5D3B;--field:#E3EEE4;--ink:#13271C;--line:#fff;--gut:clamp(20px,5vw,72px)}
+*{box-sizing:border-box}html{scroll-behavior:smooth}
+body{margin:0;font:400 18px/1.55 Barlow,Roboto,sans-serif;color:var(--ink);background:#fff}
+h1,h2,h3{font-family:"Barlow Condensed",Roboto,sans-serif;margin:0;text-wrap:balance}
+h1{font-weight:700;font-size:clamp(54px,14.5vw,124px);line-height:.92;letter-spacing:-.01em}
+h2{font-weight:700;font-size:clamp(38px,8.4vw,68px);line-height:1}
+h3{font-weight:700;font-size:clamp(29px,6vw,42px);line-height:1.05}
+p{margin:0;max-width:56ch}a{color:inherit;text-underline-offset:3px}img{display:block;max-width:100%;height:auto}
+:focus-visible{outline:3px solid #F2A541;outline-offset:3px;border-radius:4px}
+.skip{position:absolute;left:-999px}.skip:focus{left:12px;top:12px;background:#fff;color:var(--ink);padding:10px;z-index:9}
+
+.hero{position:relative;color:#fff;background:var(--night);min-height:min(100svh,860px);display:flex;flex-direction:column;overflow:hidden}
+.hero picture{position:absolute;inset:0}.hero picture img{width:100%;height:100%;object-fit:cover;object-position:50% 100%}
+.hero::after{content:"";position:absolute;inset:0;background:linear-gradient(transparent 94%,var(--track)),linear-gradient(rgba(34,38,66,.55),transparent 52%)}
+.bar{position:relative;z-index:1;display:flex;align-items:center;gap:22px;padding:18px var(--gut)}
+.bar .logo{background:#fff;border-radius:10px;padding:7px 10px}.bar .logo img{height:26px;width:auto}
+.bar nav{margin-left:auto;display:flex;gap:20px;font-weight:600;font-size:16px}.bar nav a{text-decoration:none;padding:8px 0}.bar nav a:hover{text-decoration:underline}
+.say{position:relative;z-index:1;padding:clamp(10px,4vh,56px) var(--gut) 0;max-width:1180px}
+.say p{margin-top:16px;font-size:clamp(18px,4.6vw,22px);line-height:1.42;max-width:31ch}
+.say .soon{font-weight:600;font-size:17px;margin-top:20px}
+
+.lanes{background:var(--track);color:#fff;padding:30px 0 0}
+.cards{display:flex;gap:14px;overflow-x:auto;scroll-snap-type:x mandatory;padding:34px var(--gut) 14px;margin:0;border-top:5px solid var(--line);scroll-padding:0 var(--gut)}
+.cards img{flex:none;width:min(328px,80vw);border-radius:16px;scroll-snap-align:start}
+.lanes figcaption{color:#fff;text-align:left;padding:0 var(--gut) 40px;margin:0}
+.lanes h2{padding:0 var(--gut) 34px;max-width:15ch;box-sizing:content-box}
+.lane{border-top:5px solid var(--line);padding:22px var(--gut) 26px;display:grid;gap:6px}
+.lane p{font-size:18px}
+
+.split{background:var(--field);padding:clamp(56px,10vw,120px) var(--gut);display:grid;gap:44px;align-items:center}
+.split .txt p{margin-top:16px}
+.calc{background:#fff;padding:22px;margin-top:28px;border-left:8px solid var(--green);max-width:480px}
+.calc label{display:flex;justify-content:space-between;align-items:center;gap:14px;font-weight:600;padding:6px 0}
+.calc input{font:600 22px Barlow,Roboto,sans-serif;width:128px;padding:9px 12px;border:2px solid #9FB5A6;border-radius:8px;text-align:right;color:var(--ink);background:#fff}
+.calc output{display:block;font-family:"Barlow Condensed",Roboto,sans-serif;font-weight:700;font-size:clamp(34px,9vw,50px);line-height:1.05;color:var(--green);margin-top:12px}
+.calc small{font-size:15px;color:#4B6153;display:block;margin-top:6px;min-height:1.5em}
+.phone{width:min(300px,82vw);margin:auto;border:9px solid #17231C;border-radius:34px;overflow:hidden;background:#F5F7F5}
+figure{margin:0}figcaption{font-size:15px;color:#4B6153;text-align:center;margin-top:12px}
+
+.solo{padding:clamp(56px,10vw,120px) var(--gut);display:grid;gap:40px;align-items:center}
+.solo p{margin-top:16px}.solo dl{margin:26px 0 0}.solo dt{font-weight:600;font-size:20px}.solo dd{margin:2px 0 18px;max-width:52ch}
+
+.tongue{background:var(--green);color:#fff;padding:clamp(50px,9vw,100px) var(--gut)}
+.tongue ul{list-style:none;margin:26px 0 22px;padding:0;display:flex;flex-wrap:wrap;gap:8px 34px;font-size:clamp(29px,7.4vw,54px);line-height:1.35;font-weight:600}
+
+.care{padding:clamp(56px,10vw,110px) var(--gut)}.care ul{margin:24px 0 26px;padding:0 0 0 22px;max-width:60ch}.care li{margin-bottom:12px}
+.care a,.end a{font-weight:600}
+.end{background:var(--night);color:#fff;padding:44px var(--gut) 50px;display:grid;gap:22px}
+.end nav{display:flex;flex-wrap:wrap;gap:10px 26px}.end p{font-size:16px}
+@media(min-width:760px){.hero picture img{object-position:100% 100%}.hero::after{background:linear-gradient(transparent 93%,var(--track)),linear-gradient(90deg,rgba(24,27,46,.82),rgba(24,27,46,.55) 38%,transparent 62%),linear-gradient(rgba(24,27,46,.5),transparent 16%)}h1{font-size:clamp(52px,6.6vw,118px);max-width:6.6em}}
+@media(min-width:860px){
+ .lane{grid-template-columns:minmax(260px,1fr) 2fr;align-items:baseline;gap:40px}
+ .split{grid-template-columns:1.15fr .85fr;gap:72px}.solo{grid-template-columns:1fr 1fr;gap:72px;align-items:start}.solo dl{margin-top:4px}
+ .say p{max-width:36ch}.end{grid-template-columns:1fr auto;align-items:end}
+}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="hero">
+  <picture><source media="(min-width:760px)" srcset="/img/hero-wide.webp"><img src="/img/hero-tall.webp" alt="Five team mates in green shirts with their arms around each other, facing a stadium at sunset, with a basketball, a football and a cricket ball behind them" width="900" height="1945" fetchpriority="high"></picture>
+  <div class="bar"><a class="logo" href="/"><img src="/img/logo.svg" alt="TEAMSPORA home" width="68" height="26"></a>
+    <nav aria-label="Main"><a href="#team">Teams</a><a href="#solo">Athletes</a></nav></div>
+  <div class="say"><h1>Run your team from your phone</h1>
+    <p>Training, competitions, shared money and messages, in one app for the whole team.</p>
+    <p class="soon">Coming soon to Google Play for Android</p></div>
+</header>
+<main id="main">
+<section class="lanes" id="team">
+  <h2>Everything your team keeps track of</h2>
+  <div class="lane"><h3>Team</h3><p>Members join with a team code. Admin, coach, treasurer and player each see what their role needs.</p></div>
+  <div class="lane"><h3>Training</h3><p>The coach posts the session with its reporting time and place. Today’s training is on everyone’s home screen.</p></div>
+  <div class="lane"><h3>Competitions</h3><p>Dates, venues and results stay in one list, with the next event always in view.</p></div>
+  <div class="lane"><h3>Money</h3><p>A team fund for fees and payments, and a separate account for daily food and travel. Mistakes are voided, never erased.</p></div>
+  <div class="lane"><h3>Messages</h3><p>Announcements, team chat and private messages between team mates. Private messages are for adults only.</p></div>
+  <div class="lane"><h3>Birthdays</h3><p>Birthdays and marriage anniversaries, only for members who choose to share them.</p></div>
+  <figure><div class="cards" tabindex="0" role="group" aria-label="Home screen cards from the app">
+    <img src="/img/card-training.webp" alt="Training Day card" width="820" height="375" loading="lazy"><img src="/img/card-competitions.webp" alt="Upcoming competitions card" width="820" height="375" loading="lazy"><img src="/img/card-birthdays.webp" alt="Upcoming birthdays card" width="820" height="375" loading="lazy"><img src="/img/card-anniversaries.webp" alt="Upcoming anniversaries card" width="820" height="375" loading="lazy"></div>
+    <figcaption>Cards from the app’s home screen, with sample data</figcaption></figure>
+</section>
+
+<section class="split">
+  <div class="txt"><h2>Who paid for the chicken?</h2>
+    <p>Enter what was bought and who shares it. TEAMSPORA works out each share, keeps every balance, and writes the reminder for you to send.</p>
+    <div class="calc">
+      <label>Total in rupees <input id="amt" type="number" inputmode="decimal" min="0" max="1000000" step="any" value="640"></label>
+      <label>Members sharing <input id="ppl" type="number" inputmode="numeric" min="1" max="100" step="1" value="4"></label>
+      <output id="out" for="amt ppl" aria-live="polite">₹160.00 each</output><small id="note"></small>
+    </div></div>
+  <figure><div class="phone"><img src="/img/app-expenses.webp" alt="Daily Expenses page: cash in hand, collected, spent, and a list of the day’s purchases" loading="lazy" width="720" height="920"></div>
+    <figcaption>Daily Expenses, with sample data</figcaption></figure>
+</section>
+
+<section class="solo" id="solo">
+  <div><h2>Works for one athlete, too</h2>
+    <p>Individual mode is your own workout log. Nobody else sees it unless you share a workout with your team.</p></div>
+  <div><dl><dt>GPS workouts</dt><dd>Record runs, walks and rides. Hear your split times aloud every 200 metres, 400 metres or kilometre.</dd>
+    <dt>Goals and personal records</dt><dd>Set a target and see your best distances and times.</dd>
+    <dt>Watch data</dt><dd>Bring in workouts from watch apps that save to Health Connect.</dd>
+    <dt>Morning and evening weather</dt><dd>A short message before training, for your city, town or village in India.</dd></dl></div>
+</section>
+
+<section class="tongue"><h2>Use it in your language</h2>
+  <ul><li lang="te">తెలుగు</li><li lang="hi">हिन्दी</li><li lang="ta">தமிழ்</li><li lang="kn">ಕನ್ನಡ</li><li lang="ml">മലയാളം</li><li>English</li></ul>
+  <p>Change it any time in Settings. Some newer pages are still in English.</p></section>
+
+<section class="care"><h2>Your details stay yours</h2>
+  <ul><li>We show no advertising and do not sell your data.</li><li>Your date of birth and mobile number are never shown to other users.</li><li>Your GPS routes are private to you.</li><li>You can delete your account yourself, inside the app.</li></ul>
+  <p><a href="/privacy.html">Read the privacy policy</a></p></section>
+</main>
+<footer class="end"><div><h3>Questions about TEAMSPORA?</h3><p><a href="mailto:teamspora.official@gmail.com">teamspora.official@gmail.com</a></p><p style="margin-top:14px;font-size:14px">The team picture at the top was made with AI.</p></div>
+  <nav aria-label="Legal"><a href="/privacy.html">Privacy policy</a><a href="/terms.html">Terms</a><a href="/delete-account.html">Delete account</a></nav></footer>
+<script>
+(function(){var a=document.getElementById('amt'),p=document.getElementById('ppl'),o=document.getElementById('out'),n=document.getElementById('note');
+function f(x){return '₹'+(x/100).toLocaleString('en-IN',{minimumFractionDigits:2,maximumFractionDigits:2})}
+function go(){var t=Math.round(parseFloat(a.value)*100),k=parseInt(p.value,10);
+ if(!(t>0)||!(k>0)||k>100||t>1e8){o.textContent='₹0.00 each';n.textContent=k>100?'Up to 100 members can share one expense.':'Enter an amount and the number of members.';return}
+ var b=Math.floor(t/k),r=t%k;o.textContent=f(b)+' each';
+ n.textContent=r?(r+(r===1?' member pays':' members pay')+' one paisa more, so the total is exact.'):''}
+a.addEventListener('input',go);p.addEventListener('input',go);go()})();
+</script>
+</body>
+</html>
